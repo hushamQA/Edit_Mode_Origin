@@ -19,6 +19,10 @@ The geometry stays in place; shape keys and child objects stay in place too.
 - **Shift+Alt+O**: pie menu (right: 3D Cursor, left: Geometry, bottom: Selected).
 - **Right-click** → **Set Origin**: the same three commands.
 
+![Right-click menu in Edit Mode: Set Origin submenu with Origin to 3D Cursor, Origin to Selected and Origin to Geometry](docs/right_click_menu.png)
+
+*Right-click in Edit Mode → Set Origin. — الزر الأيمن في وضع التحرير ← Set Origin.*
+
 Works in Mesh, Curve, Armature and Lattice Edit Mode. Shift+S (cursor snapping) is not changed.
 To use another shortcut: Preferences → Keymap, search `call_menu_pie`.
 
