@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# قائمة باي لنقل مركز الجسم من داخل وضع التحرير — Origin pie for Edit Mode.
+# نقل مركز الجسم إلى المؤشر أو المحدد أو وسط الشكل من داخل وضع التحرير — Set origin to cursor, selection or geometry in Edit Mode.
 # الأمر يخرج إلى وضع الجسم، ويستدعي أمر Blender نفسه، ثم يعود إلى التحرير.
 
 import logging
@@ -31,11 +31,11 @@ def in_edit_mode(context):
     return context.mode.startswith('EDIT') and bool(context.objects_in_mode)
 
 
-class ORIGIN_TO_CURSOR_EDIT_OT_set(bpy.types.Operator):
+class EDIT_MODE_ORIGIN_OT_set(bpy.types.Operator):
     """Move the origin of the objects being edited; the geometry stays in place"""
 
-    bl_idname = "origin_to_cursor_edit.set"
-    bl_label = "Set Origin (Edit Mode)"
+    bl_idname = "edit_mode_origin.set"
+    bl_label = "Edit Mode Origin"
     bl_options = {'REGISTER', 'UNDO'}
 
     target: bpy.props.EnumProperty(name="Target", items=TARGETS, default='CURSOR')
@@ -91,8 +91,8 @@ class ORIGIN_TO_CURSOR_EDIT_OT_set(bpy.types.Operator):
                 bpy.ops.object.mode_set(mode='EDIT')
 
 
-class ORIGIN_TO_CURSOR_EDIT_MT_pie(bpy.types.Menu):
-    bl_idname = "ORIGIN_TO_CURSOR_EDIT_MT_pie"
+class EDIT_MODE_ORIGIN_MT_pie(bpy.types.Menu):
+    bl_idname = "EDIT_MODE_ORIGIN_MT_pie"
     bl_label = "Origin"
 
     @classmethod
@@ -104,8 +104,8 @@ class ORIGIN_TO_CURSOR_EDIT_MT_pie(bpy.types.Menu):
         draw_targets(self.layout.menu_pie())
 
 
-class ORIGIN_TO_CURSOR_EDIT_MT_menu(bpy.types.Menu):
-    bl_idname = "ORIGIN_TO_CURSOR_EDIT_MT_menu"
+class EDIT_MODE_ORIGIN_MT_menu(bpy.types.Menu):
+    bl_idname = "EDIT_MODE_ORIGIN_MT_menu"
     bl_label = "Set Origin"
 
     def draw(self, context):
@@ -115,17 +115,17 @@ class ORIGIN_TO_CURSOR_EDIT_MT_menu(bpy.types.Menu):
 def draw_targets(layout):
     # جدول واحد للباي والقائمة: نفس الترتيب والأسماء — One table for pie and menu.
     for ident, label, _desc, icon, _num in TARGETS:
-        op = layout.operator(ORIGIN_TO_CURSOR_EDIT_OT_set.bl_idname, text=label, icon=icon)
+        op = layout.operator(EDIT_MODE_ORIGIN_OT_set.bl_idname, text=label, icon=icon)
         op.target = ident
 
 
 def draw_context_menu(self, context):
     # سطر واحد في قائمة الزر الأيمن يفتح القائمة الفرعية — One submenu entry.
     self.layout.separator()
-    self.layout.menu(ORIGIN_TO_CURSOR_EDIT_MT_menu.bl_idname, icon='OBJECT_ORIGIN')
+    self.layout.menu(EDIT_MODE_ORIGIN_MT_menu.bl_idname, icon='OBJECT_ORIGIN')
 
 
-CLASSES = (ORIGIN_TO_CURSOR_EDIT_OT_set, ORIGIN_TO_CURSOR_EDIT_MT_pie, ORIGIN_TO_CURSOR_EDIT_MT_menu)
+CLASSES = (EDIT_MODE_ORIGIN_OT_set, EDIT_MODE_ORIGIN_MT_pie, EDIT_MODE_ORIGIN_MT_menu)
 _keymaps = []
 
 
@@ -140,7 +140,7 @@ def register():
     for name in EDIT_KEYMAPS:
         km = kc.keymaps.new(name=name, space_type='EMPTY')
         kmi = km.keymap_items.new("wm.call_menu_pie", **PIE_KEY)
-        kmi.properties.name = ORIGIN_TO_CURSOR_EDIT_MT_pie.bl_idname
+        kmi.properties.name = EDIT_MODE_ORIGIN_MT_pie.bl_idname
         _keymaps.append((km, kmi))
 
 

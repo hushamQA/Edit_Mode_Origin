@@ -1,9 +1,10 @@
-# Origin to 3D Cursor (Edit Mode)
+# Edit Mode Origin
 
-A Blender add-on that moves an object's origin **without leaving Edit Mode**.
+A Blender add-on that sets an object's origin **without leaving Edit Mode**, to one of three targets:
+the **3D cursor**, the **selection**, or the **center of the geometry**.
 The geometry stays in place; shape keys and child objects stay in place too.
 
-إضافة لبلندر تنقل مركز الجسم **دون الخروج من وضع التحرير**. يبقى الشكل في مكانه، ومعه مفاتيح الشكل والأجسام الأبناء.
+إضافة لبلندر تنقل مركز الجسم **دون الخروج من وضع التحرير** إلى أحد ثلاثة أهداف: **المؤشر الثلاثي**، أو **العناصر المحددة**، أو **وسط الشكل**. يبقى الشكل في مكانه، ومعه مفاتيح الشكل والأجسام الأبناء.
 
 ## Commands
 
@@ -23,9 +24,12 @@ To use another shortcut: Preferences → Keymap, search `call_menu_pie`.
 
 ## Install
 
-1. Download `origin_to_cursor_edit-<version>.zip` from [Releases](../../releases).
+1. Download `edit_mode_origin-<version>.zip` from [Releases](../../releases).
 2. Drag it into the Blender window (or Preferences → Get Extensions → Install from Disk).
-3. Make sure **Origin Pie (Edit Mode)** is enabled in Preferences → Add-ons.
+3. Make sure **Edit Mode Origin** is enabled in Preferences → Add-ons.
+
+Upgrading from 1.x (named *Origin Pie (Edit Mode)*): uninstall it first, then install 2.0.
+Both use the same shortcut and menu, so keeping both shows every command twice.
 
 Requires Blender 4.2 or newer. Tested on Blender 5.2.2 LTS.
 
