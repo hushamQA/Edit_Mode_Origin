@@ -1,0 +1,17 @@
+schema_version = "1.0.0"
+
+id = "origin_to_cursor_edit"
+version = "1.2.0"
+name = "Origin Pie (Edit Mode)"
+tagline = "Origin pie (Shift+Alt+O) that works without leaving Edit Mode"
+maintainer = "anextra1"
+type = "add-on"
+
+tags = ["Object", "Mesh"]
+
+blender_version_min = "4.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+
+[build]
+paths_exclude_pattern = ["__pycache__/", "*.zip"]
